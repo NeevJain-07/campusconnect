@@ -43,6 +43,7 @@ export const Resources: React.FC = () => {
   const [selectedFavorite, setSelectedFavorite] = useState<string>('all');
   const [showFavorites, setShowFavorites] = useState(false);
   const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [newResource, setNewResource] = useState({
     title: '',
     description: '',
@@ -152,6 +153,7 @@ export const Resources: React.FC = () => {
     }
 
     try {
+      setIsUploading(true);
       let downloadUrl = '';
       let size = '0 KB';
       if (selectedFile) {
@@ -179,7 +181,8 @@ export const Resources: React.FC = () => {
         fileUrl: downloadUrl
       };
 
-      await (await import('@/services/resources')).createResource(payload);
+      const { createResource } = await import('@/services/resources');
+      await createResource(payload);
 
       toast({
         title: "Success",
@@ -202,6 +205,8 @@ export const Resources: React.FC = () => {
     } catch (e) {
       console.error('create resource failed', e);
       toast({ title: 'Error', description: 'Failed to upload resource', variant: 'destructive' });
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -249,7 +254,7 @@ export const Resources: React.FC = () => {
                 Upload Resource
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Upload New Resource</DialogTitle>
               </DialogHeader>
@@ -363,11 +368,11 @@ export const Resources: React.FC = () => {
                   />
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button variant="outline" onClick={() => setIsUploadDialogOpen(false)}>
+                  <Button variant="outline" onClick={() => setIsUploadDialogOpen(false)} disabled={isUploading}>
                     Cancel
                   </Button>
-                  <Button onClick={handleCreateResource}>
-                    Upload Resource
+                  <Button onClick={handleCreateResource} disabled={isUploading}>
+                    {isUploading ? 'Uploading...' : 'Upload Resource'}
                   </Button>
                 </div>
               </div>

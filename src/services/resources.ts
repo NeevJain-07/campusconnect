@@ -13,11 +13,12 @@ export const listenResources = (callback: (data: any[]) => void) => {
 };
 
 export const createResource = async (resource: any) => {
-  await addDoc(resourcesRef, {
+  const ref = await addDoc(resourcesRef, {
     ...resource,
     uploadDate: new Date().toISOString(),
     authorId: resource.authorId || null
   });
+  return ref.id;
 };
 
 export const deleteResource = async (id: string) => {

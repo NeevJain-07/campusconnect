@@ -68,7 +68,7 @@ interface AppContextType {
   getFilteredAssignments: () => Assignment[];
   getFilteredNotices: () => Notice[];
   getFilteredResources: () => Resource[];
-  addAssignment: (assignment: Omit<Assignment, 'id' | 'timestamp'>) => Promise<void>;
+  addAssignment: (assignment: Omit<Assignment, 'id' | 'timestamp'>) => Promise<string>;
   addNotice: (notice: Omit<Notice, 'id' | 'date'>) => Promise<void>;
   toggleResourceFavorite: (resourceId: string) => void;
   addStudentNote: (note: Omit<StudentNote, 'id' | 'timestamp'>) => Promise<void>;

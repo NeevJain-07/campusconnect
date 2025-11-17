@@ -13,11 +13,12 @@ export const listenAssignments = (callback: (data: any[]) => void) => {
 };
 
 export const createAssignment = async (assignment: any) => {
-  await addDoc(assignmentsRef, {
+  const ref = await addDoc(assignmentsRef, {
     ...assignment,
     timestamp: new Date().toISOString(),
     authorId: assignment.authorId || null
   });
+  return ref.id;
 };
 
 export const deleteAssignment = async (id: string) => {

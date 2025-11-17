@@ -24,6 +24,7 @@ export const Assignments: React.FC = () => {
   // Get filtered assignments based on user's role and class
   const assignments = getFilteredAssignments();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
   const [newAssignment, setNewAssignment] = useState({
     title: '',
     subject: '',
